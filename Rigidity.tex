@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Local-unitary rigidity of pure Gaussian states: One oscillator per party},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian state, canonical transformation, entanglement, local unitaries}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\vac}{|0\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\barp}{\overline}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Local-unitary rigidity of pure Gaussian states\\[4pt]
+\large One oscillator per party}
+\author{Ali Reza Motavalli\thanks{Independent researcher. See the statement on contributions and verification.}}
+\date{23 December 2026\\[3pt]\small Preprint v1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let two pure Gaussian states on finitely many labelled oscillators be related by
+arbitrary one-site unitaries. Gaussian one-site unitaries then realize the same
+transformation. Every implementation has a Gaussian factor at a given site exactly when
+that site belongs to no one- or two-site product factor.
+The first statement addresses a question of Giedke and Kraus. The second
+distinguishes equivalence of states from rigidity of the operators.
+In thermal coordinates each occupied mode initially admits an arbitrary function
+of photon number as a phase. Two four-photon identities make the second-level
+phases compatible. A family of nonvanishing higher coefficients then determines
+all phases away from the small factors. We give a number-basis proof, including
+both directions of the passage between Weyl and ladder descriptions.
+\end{abstract}
+
+\section{A question about the allowed operations}
+
+Can a non-Gaussian change of local coordinates connect Gaussian states in two
+distinct Gaussian local-unitary classes? Giedke and Kraus ask this for pure
+states in Section VI of \cite{GK}. They fix one oscillator at each
+site in Section III, give a standard form for the Gaussian action and establish
+the implication for three pure modes immediately after their Theorem 7. The bipartite normal form was already
+available \cite{BR}. Our result concerns a fixed pair of states. The local
+operators may behave arbitrarily on other inputs.
+
+Fix a nonempty finite set $I$. Let $\HH_i$ have number basis
+$(\ket n)_{n\ge0}$ and put $\HH=\bigotimes_{i\in I}\HH_i$. The sites are
+labelled. We use complex-linear unitaries and inner products linear on the right.
+A set $E\subseteq I$ \emph{splits off} from $x$ if its flattening across
+$E\mid E^c$ has rank one. This includes $E=I$ for a nonzero state.
+Equivalently all its two-by-two minors vanish. The oscillator conventions are
+specified in Section~\ref{sec:model}.
+
+\begin{theorem}\label{th:main}
+Let $x,y$ be unit pure Gaussian vectors and let $|c|=1$. Suppose that
+$\bigotimes_i U_i$ takes $x$ to $cy$.
+\begin{enumerate}
+\item There are one-mode Gaussian unitaries $V_i$ such that
+$(\bigotimes_i V_i)x=cy$.
+\item Fix a site $s$. Every implementation has a Gaussian operator at $s$
+if and only if no set $E$ with $s\in E$ and $|E|\le 2$ splits off from $x$.
+Consequently all implementations have Gaussian factors everywhere exactly
+when no one- or two-site factor splits off.
+\end{enumerate}
+\end{theorem}
+
+The phase $c$ is fixed throughout. In particular, the result applies to rays.
+It requires no genericity, graph regularity or separation between temperatures
+at different sites. If two spectators happen to be in identical thermal states,
+a product of local operators still acts separately on their labels.
+The hypothesis on small factors is essential even for states with substantial
+entanglement elsewhere.
+
+\paragraph{Relation to earlier work.}
+Kraus used ordered marginal eigenbases and residual phases for qubits \cite{Kraus}.
+Theorem~6 of Parthasarathy \cite{Par} gives Gaussian transformations followed
+or preceded, according to convention, by number phases for a thermal input
+under specified irrational independence conditions. His Theorem~7 and
+\cite[Theorem 6.5]{BJS} concern preservation of the Gaussian family.
+Our problem starts after the single-site spectral reduction. The phases at
+different sites must act consistently on a single entangled vector.
+The Gaussian Fock expansions in \cite{JP} include double excitations on the
+same mode, which are central to this consistency problem. The passive
+symmetries of \cite{GM} and the phase constraints of \cite{Yoo} concern the
+action of linear optical transformations. Here we must first show why an
+arbitrary function of number reduces to such an action. Our theorem makes
+no assertion about several modes held by one party, mixed states, local
+operations assisted by communication, or sufficiency of bipartition spectra.
+
+\paragraph{Which Gaussian class?}
+We take Gaussianity of a state to mean Gaussianity of its Weyl characteristic
+function. For an operator we use covariance of Weyl displacements under a
+real symplectic map and a linear phase. Section~\ref{sec:weyl} proves the two
+equivalences with the ladder formulations used in the argument, including the
+existence and normalization of the Weyl operators. In particular we impose
+no differentiability hypothesis on the local unitaries in Theorem~\ref{th:main}.
+
+Cafaro, Markham and van Loock also singled out the relation between the
+two notions of local equivalence \cite[p.~16]{Cafaro}. The generic graph
+procedure of Ciliberto and Grosshans \cite{CG} concerns the Gaussian
+group. Zhao and Zhuang \cite[Proposition S13]{ZZ} test a unitary on every
+coherent input. Here the hypothesis is a single equality between two
+vectors and a product structure on the operator.
+
+\section{Oscillators and canonical transformations}\label{sec:model}
+Write $x_m=\langle m|x\rangle$ for $m\in\N^I$. The lowering and raising operators
+have coefficients
+\[
+ (a_i x)_m=\sqrt{m_i+1}\,x_{m+e_i},\qquad
+ (a_i^\dagger x)_m=\sqrt{m_i}\,x_{m-e_i}.
+\]
+A term of weight zero is zero. The domain in the one-mode case is
+$\D=\{z:\sum_n n|z_n|^2<\infty\}$ for either operator.
+For $z,w\in\C^I$ put $\sigma(z,w)=\operatorname{Im}\sum_i\bar z_i w_i$.
+For one mode, $t\mapsto W(tz)v$ has derivative $(za^\dagger-\bar z a)v$
+at zero in Hilbert norm on the number span and, more generally, for $v\in\D$.
+We need no assertion about the maximal domain of a Stone generator.
+In several modes take the tensor product. Our sign
+convention gives $W(z)W(w)=e^{-i\sigma(z,w)} W(z+w)$.
+A unit vector $x$ is Gaussian when
+\begin{equation}\label{eq:char}
+ \chi_x(z)=\ip{x}{W(z)x}
+    =\exp\bigl(i\ell(z)-q(z,z)/2\bigr)
+\end{equation}
+with $\ell$ real linear and $q$ real symmetric bilinear. We require no
+additional condition on $q$ because we already have a unit vector.
+A one-site unitary $V$ is Gaussian if there are a real-linear symplectic
+bijection $S$ of $\C$ and a real-linear phase $p$ with
+\begin{equation}\label{eq:cov}
+   V W(z)=e^{ip(z)}W(Sz)V .
+\end{equation}
+The real and imaginary parts of a complex coordinate are our two
+real phase-space coordinates.
+
+The equivalent ladder condition is that $V$ preserve $\D$ in both directions
+and, for $\alpha,\beta,w\in\C$ with $|\alpha|^2-|\beta|^2=1$, satisfy
+\begin{equation}\label{eq:one}
+ (\alpha a+\beta a^\dagger+w)V=Va,\qquad
+ (\bar\beta a+\bar\alpha a^\dagger+\bar w)V=Va^\dagger
+ \quad\text{on }\D .
+\end{equation}
+This convention describes $VaV^\dagger$. It includes scalar multiples
+of modulus one.
+
+Use the affine Bogoliubov description of pure Gaussian states
+\cite{Weed,MFV,GM}. For matrices $P,Q$ indexed by $I$, put
+\[
+ M=\begin{pmatrix}P&Q\\\bar Q&\bar P\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Here $1$ denotes an identity block and conjugation is entrywise.
+Canonicality means $M^\dagger J M=J$. Its two independent block equations are
+\begin{equation}\label{eq:can}
+ P^\dagger P-Q^t\bar Q=1,\qquad P^\dagger Q-Q^t\bar P=0 .
+\end{equation}
+For an amplitude vector $\mu$, set $L=a-\mu$, $R=a^\dagger-\bar\mu$.
+The pure vacuum equations are
+\begin{equation}\label{eq:kill}
+ (P L+Q R)x=0,\qquad \|x\|=1 ,
+\end{equation}
+where each $a_i x,a_i^\dagger x$ exists in $\HH$. We will show
+that \eqref{eq:char} is equivalent to \eqref{eq:kill} for some canonical
+pair and displacement. First we prove the local implementation fact
+used in both descriptions.
+
+\begin{lemma}\label{le:implement}
+For every canonical triple $(\alpha,\beta,w)$ in \eqref{eq:one} there exists
+an implementing one-site unitary. For a given unitary, the number-basis
+matrix identities suffice for \eqref{eq:one} and preservation of $\D$.
+The resulting set of unitaries is a group.
+\end{lemma}
+\begin{proof}
+Put $D=\alpha a+\beta a^\dagger+w$. Solve $Dv=0$ starting with $v_0=1$
+and $v_{-1}=0$ by
+\[
+ \alpha\sqrt{n+1}\,v_{n+1}=-\beta\sqrt n\,v_{n-1}-w v_n.
+\]
+Choose $0<r<1$ with $|\beta|<|\alpha|r^2$. For large $n$ we have
+$|\beta|\sqrt{n+1}+|w|r\le|\alpha|\sqrt{n+2}\,r^2$.
+Two-step induction gives $|v_n|\le C r^n$, after increasing $C$ for the finite
+initial segment. Normalize $v$. All polynomially weighted squared sums
+converge. This property persists under both ladders. On these vectors index
+shifts are justified by Cauchy--Schwarz, so $D^\dagger$ is the formal adjoint
+and $[D,D^\dagger]=1$. The vectors $v_n^\prime=(D^\dagger)^nv/\sqrt{n!}$
+are orthonormal by the ladder identities.
+
+For completeness let $H_{mn}=(v_n^\prime)_m$. The two entrywise equations
+$DH=Ha$, $D^\dagger H=Ha^\dagger$ also give the inverse equations for
+the conjugate transpose. Its annihilator coefficients are
+$(\bar\alpha,-\beta,\beta\bar w-\bar\alpha w)$.
+Thus the columns of the conjugate transpose are generated by the inverse
+ladder from its zeroth column. Their initial vacuum has nonzero zeroth entry
+and obeys the same decay estimate. Their Gram matrix is $d\,1$ for some $d>0$.
+For each $m$, the orthogonal series
+$\sum_n \overline{H_{mn}}v_n^\prime$ therefore converges and has coordinates
+$d\delta_{jm}$ at index $j$. Every basis vector lies in the closed span.
+
+Finally let a unitary satisfy the two matrix equations. Test against $z\in\D$
+by summing over the input index. The left sides involve a finite combination
+of rows paired with $z$, and the right sides are rows paired with $az$ and
+$a^\dagger z$. All sums converge absolutely. Inverting the two-by-two scalar
+system expresses both formal ladders of $Vz$ as actual Hilbert vectors. This
+proves \eqref{eq:one}. The inverse entrywise equations give the other domain
+inclusion. Substitution in \eqref{eq:one} proves closure under composition.
+\end{proof}
+
+\section{Getting thermal coordinates from the vacuum equations}
+\label{sec:thermal}
+
+We give the reduction explicitly to keep track of pure local factors and
+operator domains. For a fixed site let $p,q$ be its columns in $P,Q$. Put
+$D_0=\|p\|^2$, $N_0=\|q\|^2$, $C=p^\dagger q$ and $s=D_0+N_0$.
+Then $D_0-N_0=1$ and $s^2-4|C|^2\ge1$. Define
+\begin{equation}\label{eq:tilt}
+ \nu=\sqrt{s^2-4|C|^2},\qquad t=\frac{2C}{s+\nu},\qquad
+ \alpha=(1-|t|^2)^{-1/2},\qquad \beta=\alpha t.
+\end{equation}
+Here $|t|<1$ and $C-st+\bar C t^2=0$. This is the scalar one-mode
+Williamson reduction in annihilator coordinates. For each site implement
+$\alpha L_i+\beta R_i$ using Lemma~\ref{le:implement} with
+$w=-\alpha\mu_i-\beta\bar\mu_i$. In the inverse product frame the new
+columns are
+\[
+ p'=\alpha p-\bar\beta q,\qquad q'=\alpha q-\beta p .
+\]
+The two canonical identities persist by substitution, while
+$(p')^\dagger q'=\alpha^2 C-\alpha\beta s+\beta^2\bar C=0$.
+The shift vanishes. These changes apply to entangled vectors as well.
+Indeed, expand in the site basis against any fixed spectator vector and
+shift the number sums in the two weak ladder identities. Each shifted sum
+pairs a square-summable column with the coefficients of an existing ladder
+vector. This gives both transformed ladder vectors without assuming a domain
+property of the arbitrary unitary in the theorem.
+
+Suppress primes and write $x$ for the vector in the new frame. Thus
+$(Pa+Qa^\dagger)x=0$ and $(P^\dagger Q)_{ii}=0$ at every site.
+For a fixed site $i$ denote the slices of $x$ by $x_m^{(i)}$ in the expansion
+$\sum_m\ket m\otimes x_m^{(i)}$. The following computation determines the
+reduced operator by its matrix entries.
+
+\begin{lemma}\label{le:thermal}
+Let $D_i=\sum_r|P_{ri}|^2$ and $r_i=(D_i-1)/D_i$. Then $0\le r_i<1$ and
+\[
+ \ip{x_m^{(i)}}{x_n^{(i)}}=\delta_{mn}(1-r_i)r_i^m .
+\]
+In particular $r_i=0$ gives the vacuum at that site.
+\end{lemma}
+\begin{proof}
+Fix $m,n$ and abbreviate the two slice forms by
+$l(y)=\ip{x_m^{(i)}}{y_n^{(i)}}$ and $h(y)=\ip{y_m^{(i)}}{x_n^{(i)}}$.
+For $j\ne i$ the spectator adjoint identity gives
+$l(a_jx)=h(a_j^\dagger x)$ and $l(a_j^\dagger x)=h(a_jx)$.
+It follows by shifting the spectator index, with zero weight at the boundary.
+Apply $l$ to the $r$-th annihilation equation, multiply by $\bar P_{ri}$
+and sum. Subtract the equation obtained with the conjugate-linear $h$ and
+multipliers $Q_{ri}$. Using \eqref{eq:can}, the result is
+\[
+ 0=h(a_i^\dagger x)+D_i\bigl(l(a_ix)-h(a_i^\dagger x)\bigr)
+       +(P^\dagger Q)_{ii}\bigl(l(a_i^\dagger x)-h(a_ix)\bigr).
+\]
+The last coefficient vanishes. Since $D_i\ge1$, the slice Gram array $G$ satisfies
+\[
+ \sqrt{n+1}\, G_{m,n+1}=r_i\sqrt m\,G_{m-1,n}.
+\]
+Starting with $m=0$, this kills the upper triangle. Hermitian symmetry kills
+the lower triangle, and $G_{nn}=r_i^nG_{00}$. Parseval and the geometric sum
+give $G_{00}=1-r_i$, including at $r_i=0$.
+\end{proof}
+
+\section{What four photons determine}
+\label{sec:four}
+Apply the preceding construction separately to $x$ and $cy$, and use $x,y$
+for the two normalized-frame vectors from now on. The connecting operators
+are conjugated on their two sides by the chosen Gaussian frame maps.
+All Gaussianity assertions about individual operators are invariant under
+these changes by Lemma~\ref{le:implement}.
+
+At site $i$ write $p_i(n)=(1-r_i)r_i^n$ and $p'_i(n)$ for the target law.
+If $T_i(b,a)$ is the corresponding local matrix, then
+\[
+ (p_i(a)-p'_i(b))T_i(b,a)=0.
+\]
+Indeed, the target slice of level $b$ is the sum of the transported source
+slices of level $a$ with weights $T_i(b,a)$. Take its inner product with a
+transported source slice and also use the inverse expansion. By orthogonality
+of the slices the two calculations give the displayed equation.
+The largest weights agree, by considering the nonzero entries in row and
+column zero. Thus $r_i=r'_i$. If $r_i>0$ all weights are distinct and
+$T_i$ is diagonal. At $r_i=0$ it fixes the vacuum ray and the other levels
+are unoccupied at both endpoints. On these unused levels assign arbitrary
+unit phases for the coefficient comparison. Each site now has diagonal
+weights $d_i(n)$ on the relevant levels. Put $u_i(n)=d_i(n)/d_i(0)$.
+
+By \eqref{eq:can}, $P^\dagger P\ge1$. Hence $A=-P^{-1}Q$ exists and
+$a_i x=\sum_j A_{ij}a_j^\dagger x$. Writing $m!=\prod_i m_i!$, it follows that
+\[
+ \sqrt{(m+e_i)!}\,x_{m+e_i}
+ =\sum_{j:m_j>0} A_{ij}m_j\sqrt{(m-e_j)!}\,x_{m-e_j}.
+\]
+In particular $x_0\ne0$, since otherwise induction would kill every coefficient.
+For a word $l$ of site labels with multiplicities $m$, write
+$f(l)=\sqrt{m!}\,x_m/x_0$. Then $f(\varnothing)=1$ and
+\begin{equation}\label{eq:wick}
+ f(i l)=\sum_{s=1}^{|l|} A_{i,l_s} f(l\text{ with position }s\text{ deleted}).
+\end{equation}
+In particular $f(ij)=A_{ij}$ and $A$ is symmetric. Write $g,B$ for the
+corresponding target objects. The diagonal phase comparison gives
+\begin{equation}\label{eq:twist}
+ g(l)=\left(\prod_i u_i(m_i)\right) f(l).
+\end{equation}
+
+\begin{lemma}\label{le:phase}
+There are $|z_i|=1$ with $B_{ij}=z_i z_j A_{ij}$ for all $i,j$.
+\end{lemma}
+\begin{proof}
+Write $s_i=u_i(1)$ and $q_i=u_i(2)$. The two-photon comparison gives
+$B_{ij}=s_i s_j A_{ij}$ for distinct sites and $B_{ii}=q_i A_{ii}$.
+Call $i,j$ neighbors if $i\ne j$ and $A_{ij}\ne0$. For neighbors $j,k$
+of $i$ with $j\ne k$, the four-photon coefficient is
+\[
+ f(iijk)=A_{ii}A_{jk}+2A_{ij}A_{ik}.
+\]
+The first summand matches automatically under \eqref{eq:twist}. Cancelling
+it gives $(q_i-s_i^2)s_js_k A_{ij}A_{ik}=0$. In the same way
+$f(iijj)=A_{ii}A_{jj}+2A_{ij}^2$ gives a relation on each edge. Thus
+\begin{equation}\label{eq:fork}
+ \deg i\ge2\ \Longrightarrow\ q_i=s_i^2,\qquad
+ i\sim j\ \Longrightarrow\ q_iq_j=s_i^2s_j^2 .
+\end{equation}
+These cancellations require no nonvanishing of the full four-photon
+amplitudes.
+
+On components with a vertex of degree at least two use $z_i=s_i$
+throughout, by propagation. On a single edge choose $z_i^2=q_i$
+and $z_j=s_i s_j/z_i$. The second equation gives $z_j^2=q_j$.
+On an isolated vertex take any square root of $q_i$. This proves the claim,
+including all diagonal entries.
+\end{proof}
+
+Induction in \eqref{eq:wick} now gives $g(l)=(\prod_i z_i^{m_i}) f(l)$,
+since every pairing contributes the same phase. Restoring the vacuum
+amplitudes contributes $\prod_i d_i(0)$. Hence the diagonal unitaries with
+entries $d_i(0)z_i^n$ realize the required map in the thermal frames. They
+satisfy \eqref{eq:one} with $(\bar z_i,0,0)$. Undoing both frames proves
+part 1 of Theorem~\ref{th:main}.
+
+\section{Rigidity at every occupation}
+\label{sec:rigidity}
+
+A set $E$ splits off exactly when $A_{ij}=0$ for all $i\in E,j\notin E$.
+Indeed, a split implies the vacuum-anchored identity
+$x_m x_0=x_{m_E}x_{m_{E^c}}$, where the subscript $m_E$ sets all
+occupations outside $E$ to zero. Two-photon coefficients across the cut
+then vanish since the one-photon coefficients vanish. Conversely, without
+crossing edges, \eqref{eq:wick} factors over the two sides by induction.
+This gives the anchored identity, hence every two-by-two minor because
+$x_0\ne0$. Fix a site $s$. It lies in no split of size at most two exactly when its
+component has at least three vertices. Equivalently, $s$ either has two
+distinct neighbors or is adjacent to a vertex with two distinct neighbors. The cut condition is invariant under product
+unitaries. For instance, one can test the minors against arbitrary simple
+tensors on the two sides and pull back their arguments.
+
+Suppose this condition holds at $s$. Work only with the vertices in its
+component. Each vertex there has a neighbor, so $r_i>0$ by the two-photon
+coefficient on such an edge. The full local operator there is diagonal.
+By \eqref{eq:fork} choose $z_i=s_i$ on this component. Keep the other
+choices of Lemma~\ref{le:phase} elsewhere. For words using only these vertices,
+equations \eqref{eq:wick} and \eqref{eq:twist} imply that
+\begin{equation}\label{eq:support}
+ f(l)\ne 0\quad\Longrightarrow\quad
+ \prod_i u_i(m_i)=\prod_i s_i^{m_i}.
+\end{equation}
+We prove $u_i(N)=s_i^N$ simultaneously for all $i$ in this component by induction on $N$.
+It holds at zero and one. For $N\ge2$ there are three cases.
+
+\begin{enumerate}
+\item If $A_{ii}\ne0$, use $i^N$ for even $N$ and $i^Nj$ for odd $N$,
+where $j$ is any neighbor. Here exponents denote repeated letters.
+Every permitted pairing contributes the same nonzero monomial, using
+only loops at $i$ and, in the odd case, a single edge to $j$. Equation
+\eqref{eq:support} gives the claim.
+\item If $A_{ii}=0$ and $j,k$ are distinct neighbors, use $i^N j^{N-1}k$.
+Every copy of $i$ must pair outwards. The coefficient is
+$N! A_{ij}^{N-1}A_{ik}\ne0$. The other levels are known by induction.
+\item The remaining vertex $i$ is loopless and has a single neighbor $j$,
+whose level $N$ is already known from the preceding cases. Now $i^N j^N$
+has coefficient $N! A_{ij}^N\ne0$, and \eqref{eq:support} finishes the step.
+\end{enumerate}
+
+Consequently the given operators in this component are Gaussian. This argument
+uses nonzero coefficients only on selected words. Accidental cancellations
+on other words have no effect.
+
+\subsection*{The exact obstruction}
+We give a direct contraction proof to include the endpoint of zero temperature.
+For a multi-index $m$ write $m[i:p]$ for replacement at site $i$ by $p$.
+By the thermal Gram law,
+\begin{equation}\label{eq:schmidt}
+ p_i(m_i)\,x_m =
+ \sum_{n\in\N^I} x_{m[i:n_i]}\, x_{n[i:m_i]}\,\overline{x_n}.
+\end{equation}
+Indeed, first sum over all occupations outside $i$ with $n_i$ fixed. The
+first two factors together are square summable in $n$, as their squared
+sum is the product of two subseries of the squared norm. This justifies
+the regrouping by Cauchy--Schwarz.
+
+If a singleton $i$ splits off, the first two factors multiply to $x_m x_n$.
+Thus $p_i(m_i)=1$ on the support, which forces $m_i=0$.
+For a split pair $\{i,j\}$ this product is unchanged on exchanging the roles
+of $i$ and $j$. In the separated pair array it is the product of the two
+opposite corners, and the other array contributes the same two factors.
+Thus $p_i(m_i)=p_j(m_j)$ on the support. At $m=0$ this forces $r_i=r_j$.
+If the common rate is positive, simplicity forces $m_i=m_j$.
+Otherwise both occupations vanish on the support.
+
+If the chosen site $s$ belongs to either small factor, multiply level two by $-1$ and leave every other level
+fixed at each site of the small factor. The product fixes the vector.
+This operation is non-Gaussian. A diagonal unitary with phases $d_n$
+satisfying \eqref{eq:one} has $\beta=w=0$ by applying the first equation
+to the vacuum. The equations then give $d_n=d_0\bar\alpha^n$.
+The sequence $1,1,-1,\ldots$ violates this condition. Conjugating back
+gives a stabilizer with non-Gaussian action at $s$. Composing the stabilizer with
+the Gaussian implementation from part 1 proves the converse in part 2.
+This completes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Examples.}
+On an isolated vacuum, any unitary on $\ket0^\perp$ may be extended
+by fixing $\ket0$. On a detached squeezed pair consider
+\[
+ \psi=\frac45\sum_{n\ge0}(3/5)^n\ket{n,n}.
+\]
+This is a unit vector satisfying \eqref{eq:kill} with $P=(5/4)1$,
+$Q=-(3/4)\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and
+$\mu=0$. The termwise ladders are square summable because
+$\sum_n(n+1)(9/25)^n<\infty$. The pair is entangled, and arbitrary
+opposite number phases cancel. The two level-two sign changes above give
+an explicit pair of non-Gaussian unitaries.
+
+\section{The Weyl and ladder descriptions}\label{sec:weyl}
+We give a direct proof in the number representation. The correspondence
+itself is classical. Compare the symplectic representation in
+\cite[Theorem 4]{Par}, the displaced squeezed vacuum calculation in
+\cite{CP} and the one-particle criterion of Kay and Wald
+\cite[Proposition 3.1]{KW}. Here the argument derives the required
+one-particle space by differentiating an exponential kernel. It keeps us
+within the Hilbert space of the original vector throughout.
+
+\subsection{Constructing the displacements}
+
+For one mode, take the unitary of Lemma~\ref{le:implement} at
+$(1,0,-z)$. Its vacuum column has entries $c_z z^n/\sqrt{n!}$ by the
+annihilation equation. Normalization gives $|c_z|=e^{-|z|^2/2}$.
+Choose the scalar phase making $c_z$ positive. The raising equation
+determines all successive columns, so this prescription is unique.
+The adjoint is the corresponding choice at $-z$. The vacuum entry of
+the product at $z,w$ is the inner product of the vacuum columns at
+$-z,w$, hence $c_z c_w e^{-\bar z w}$. Its ratio to $c_{z+w}$ is
+$e^{-i\sigma(z,w)}$. The affine equations for the product give the
+claimed multiplication law by column uniqueness.
+
+We verify the norm derivative on the specified domain. Put $H_{mn}=\ip{m}{W(z)n}$
+in number-basis shorthand and $T_n=\sum_{k<n}H_{kk}$. Telescoping the
+two affine recurrences at equal indices, and then using adjacent indices,
+gives
+\[
+ \sqrt n H_{n,n-1}=zT_n,\qquad
+ \sqrt n H_{n-1,n}=-\bar z T_n,\qquad
+ H_{n+1,n+1}=H_{nn}-|z|^2T_{n+1}/(n+1).
+\]
+The first two equalities are for $n\ge1$. Starting with $H_{00}=c_z$,
+the diagonal is $1-|z|^2(n+1/2)+o(|z|^2)$ at zero. Now put
+$A_z=za^\dagger-\bar z a$. For a number ket $b_n$,
+$\|A_z b_n\|^2=(2n+1)|z|^2$. The diagonal formula gives the same
+limit for $\|(W(tz)b_n-b_n)/t\|^2$, and the adjacent formulas give
+that limit for its real inner product with $A_z b_n$. Thus the norm
+derivative at zero is $A_z b_n$. The group law translates this
+derivative along the line.
+
+The product prescription gives the multimode law because the phases
+multiply. A single-coordinate derivative on a number ket follows from
+the one-mode result by inserting the remaining number factors. Write
+$A_z=\sum_i(z_i a_i^\dagger-\bar z_i a_i)$. On the joint ladder domain,
+\begin{equation}\label{eq:gen}
+ \frac{d}{dt}W(tz)x=W(tz)A_z x .
+\end{equation}
+Indeed, first vary one coordinate. The finite partial sums of the number
+expansion converge in the graph of each ladder. Shifting the index in
+each of the two orthogonal series gives exactly the series of the
+corresponding ladder vector, with the zero lower boundary omitted.
+The derivatives of the translated finite sums converge uniformly
+by unitarity. This proves the assertion on an axis. The action is
+strongly continuous there on every vector by density. The product
+rule at zero on successive distinct axes gives the sum of the
+derivatives, since the axes commute. Translation proves \eqref{eq:gen}.
+
+\subsection{One-site operators}
+
+Every real-linear map of the plane has the form $Sz=z\bar\alpha-\bar z\beta$.
+Its signed area multiplier is $|\alpha|^2-|\beta|^2$. Also
+$ip(z)=z\bar w-\bar z w$ for a unique complex $w$. Both representations
+follow by evaluation at $1,i$.
+
+Under \eqref{eq:cov}, take the derivative at zero of
+$\ip{W(tSz)b_m}{V W(tz)b_n}$. The derivative equals
+$ip(z)\ip{b_m}{Vb_n}$. Substituting the two ket derivatives for $z=1,i$
+gives the two entrywise equations in \eqref{eq:one}. Only the test kets
+are differentiated. Lemma~\ref{le:implement} gives the full domain
+conclusion. Conversely, \eqref{eq:one} gives
+$V A_z=(A_{Sz}+ip(z))V$ on $\D$. At general $t$, both displaced kets
+are in $\D$ by the displacement equations. The derivative of the same
+pairing is $ip(z)$ times the pairing, since the $A_{Sz}$ terms cancel
+by skew symmetry. Multiplying by $e^{-itp(z)}$ proves
+\eqref{eq:cov} on number vectors and thus everywhere. The proof works
+with two different displacement families on the two sides. Taking
+$V=1$ and the identity phase-space map proves that the defining law and
+the ket derivatives fix the action uniquely.
+
+
+\subsection{Purity from a characteristic function}
+
+We need a consequence of irreducibility that is useful even when we know
+only diagonal matrix elements. In this paragraph the number of modes
+is finite. If a bounded operator $B$ commutes with all $W(z)$, differentiate
+its matrix element against two number kets, moving $W(z)$ to the test
+side on one occurrence. Taking $z=e_i$ and $ie_i$ gives both ladder
+recurrences for $B$ entrywise. The vacuum column is killed by each
+lowering operator and hence is a multiple of the vacuum. The raising
+recurrences give the same multiple of every number ket. Thus $B$ is scalar.
+
+Let $\|x\|=1$, $h\perp x$, and suppose
+\begin{equation}\label{eq:sep}
+ \ip{h}{W(z)x}=\ip{x}{W(z)h}\quad\text{for every }z .
+\end{equation}
+In $\HH\oplus\HH$ project onto the orthogonal complement of the span of
+$(W(z)x,W(z)h)$. This projection commutes with $W(w)\oplus W(w)$,
+since the span and its orthogonal complement are invariant under the
+whole group. Its four entries are scalar by the preceding paragraph.
+It kills $(x,h)$ and fixes $(h,-x)$ by \eqref{eq:sep}. The first row
+therefore gives $a x+b h=0$ and $a h-bx=h$. Pairing with $x$ gives
+$a=b=0$, whence $h=0$.
+
+Assume \eqref{eq:char}. Define
+\[
+ f(z)=e^{q(z,z)/2-i\ell(z)} W(z)x,\qquad
+ B(z,w)=q(z,w)+i\sigma(z,w).
+\]
+The multiplication law gives $\ip{f(z)}{f(w)}=e^{B(z,w)}$. For nonzero
+real $t,s$,
+\[
+ \left\langle\frac{f(tz)-x}{t},\frac{f(sw)-x}{s}\right\rangle
+     =\frac{\exp(ts B(z,w))-1}{ts}.
+\]
+The limit is $B(z,w)$ as $(t,s)\to(0,0)$. Taking $z=w$ and expanding
+the squared norm of the difference proves the Cauchy property.
+Call the limiting vector $Uz$. We get
+\begin{equation}\label{eq:tangent}
+ \ip{Uz}{Uw}=B(z,w)=\ip{Uz}{f(w)},\qquad \ip{Uz}{x}=0 .
+\end{equation}
+The Gram identity gives real linearity by taking the norm squared
+of each additivity and homogeneity defect. Its imaginary part makes
+$U$ injective by nondegeneracy of $\sigma$.
+
+The decisive point is that the real range $R$ of $U$ is already
+a complex subspace. For any $z$ write $iUz=Uy+h$ by real orthogonal
+projection onto the finite-dimensional $R$. Then $h\perp x$ over
+$\C$ and $\ip{h}{f(w)}=\ip{h}{Uw}$ is imaginary. Replacing $w$ by $-w$
+changes its sign. Conjugating, using $W(-w)=W(w)^\dagger$ and cancelling
+the nonzero scalar gives exactly \eqref{eq:sep}. Hence $h=0$.
+This is the finite-dimensional real-density condition for a pure
+quasifree state in one-particle language. In particular
+$q(z,z)=\|Uz\|^2$ is positive for $z\ne0$, and $U(Lz)=iUz$ defines
+$L^2=-1$ with $q(z,w)=\sigma(z,Lw)$.
+
+\subsection{Recovering the actual ladders}
+
+For a site $j\in I$ put $\mu_j=(\ell(ie_j)-i\ell(e_j))/2$. Differentiate
+$\langle W(tae_j)m,f(tae_j)\rangle$ at zero, for $a\in\C$ and a number
+ket $m$. Cancelling the Weyl actions before differentiation gives
+\[
+ (U(ae_j))_m =
+   -i\ell(ae_j)x_m
+   +a\sqrt{m_j}\,x_{m-e_j}-\bar a\sqrt{m_j+1}\,x_{m+e_j}.
+\]
+At $a=1,i$ this is an invertible two-by-two system for the two formal
+ladder sequences. Both are Hilbert vectors, since the right combinations
+of $Ue_j,U(ie_j),x$ are. With $u_j=(a_j-\mu_j)x$ and
+$v_j=(a_j^\dagger-\bar\mu_j)x$ we obtain
+$U(ae_j)=a v_j-\bar a u_j$. Thus $u_j,v_j$ lie in $R$.
+
+The complex dimension of $R$ is $|I|$. In any orthonormal basis $(b_r)$ of
+$R$ write $v_i=\sum_r P_{ri}b_r$, $u_i=-\sum_r Q_{ri}b_r$.
+Taking the imaginary part of \eqref{eq:tangent} on
+$e_i,ie_i$ against $e_j,ie_j$ gives
+\[
+ \ip{v_i}{v_j}-\ip{u_j}{u_i}=\delta_{ij},
+ \qquad \ip{v_i}{u_j}=\ip{v_j}{u_i}.
+\]
+These are \eqref{eq:can}. The square inverse identity
+$MJM^\dagger=J$ now gives $PQ^t=QP^t$, so $Pu+Qv=0$.
+This is precisely \eqref{eq:kill}. No regularity of the original
+vector had to be added to \eqref{eq:char}.
+
+
+\subsection{Returning to the characteristic function}
+
+Conversely suppose \eqref{eq:kill} holds and keep $u,v$ centered as
+above. Write $c=\chi_x(w)$, $F_j=\ip{x}{W(w)u_j}$ and
+$G_j=\ip{x}{W(w)v_j}$. Differentiating
+$\ip{W(tae_j)x}{W(w)W(tae_j)x}$ at zero by \eqref{eq:gen} and also by
+the Weyl law gives, for $a=1,i$,
+\[
+ \ip{v_j}{W(w)x}=F_j+w_jc,\qquad
+ \ip{u_j}{W(w)x}=G_j+\bar w_jc.
+\]
+The two equations use the same displacement convention, including the
+complex conjugate on $w_j$ in the second equation. Pairing $Pu+Qv=0$
+on the two sides therefore gives
+\[
+ PF+QG=0,\qquad
+ \bar Q(F+wc)+\bar P(G+\bar w c)=0.
+\]
+Define $Cz=Pz+Q\bar z$. Applying $JM^\dagger J$ to this linear
+system gives
+$F_j=\sum_r Q_{rj}\overline{(Cw)_r}c$ and
+$G_j=-\sum_r P_{rj}\overline{(Cw)_r}c$.
+Using \eqref{eq:gen} along $w=tz$ yields
+\[
+ \frac{d}{dt}\chi_x(tz)=
+ \left(\sum_j(z_j\bar\mu_j-\bar z_j\mu_j)-t\|Cz\|^2\right)\chi_x(tz).
+\]
+The initial value is one. Multiplying by the inverse exponential and
+differentiating proves, without dividing by the unknown function,
+\[
+ \chi_x(z)=\exp\left(\sum_j(z_j\bar\mu_j-\bar z_j\mu_j)
+                     -\tfrac12\|Pz+Q\bar z\|^2\right).
+\]
+The first term in the exponent is purely imaginary and real linear. The covariance is
+$q(z,w)=\operatorname{Re}\sum_r (Cz)_r\overline{(Cw)_r}$.
+This completes the equivalences used in Theorem~\ref{th:main}.
+
+\section*{Proof scope and attribution}
+In \texttt{Conventional.lean}, the \texttt{Photon} namespace contains
+\texttt{weyl\_local\_equivalence} for part 1.
+The site and simultaneous criteria are \texttt{weyl\_site} and
+\texttt{weyl\_all}. The state equivalence is \texttt{weylState\_iff}.
+The operator equivalence is \texttt{localGaussian\_iff}.
+The construction starts from number bases of complex Hilbert spaces.
+It treats vectors, Weyl expectations and linear unitaries directly.
+It uses slice Gram arrays for the thermal calculation. General trace-class
+density operators, alternative position representations and grouped
+parties are outside the formal statements.
+
+
+Ali Reza Motavalli initiated the research programme, specified the objectives
+and required originality checks and formal verification. OpenAI Codex and collaborating
+AI agents developed the argument, searched prior work, wrote and tested the
+formal proofs and prepared this draft. An earlier AI review of related work in
+the programme supplied the initial phase argument. A separate AI-assisted
+review rebuilt the Lean proofs and checked the mathematical argument.
+This preprint has not undergone independent human peer review.
+The literature search cannot establish historical priority.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{BJS} B.~V.~R. Bhat, T.~C. John and R. Srinivasan.
+Infinite mode quantum Gaussian states. \arx{1804.05049}, Theorem 6.5.
+\bibitem{BR} A. Botero and B. Reznik. Mode-wise entanglement of Gaussian states.
+\arx{quant-ph/0209026}, Theorem 1.
+\bibitem{GM} N. Gabay and N.~C. Menicucci. Passive interferometric symmetries
+of multimode Gaussian pure states. \arx{1310.4831}, Theorems 4--6.
+\bibitem{GK} G. Giedke and B. Kraus. Gaussian local unitary equivalence of
+$n$-mode Gaussian states and Gaussian transformations by local operations
+with classical communication. \emph{Phys. Rev. A} \textbf{89}, 012335 (2014).
+\href{https://arxiv.org/abs/1311.0509v2}{arXiv:1311.0509v2}, Sections III and VI.
+\bibitem{JP} T.~C. John and K.~R. Parthasarathy.
+A common parametrization for finite mode Gaussian states, their symmetries
+and associated contractions with some applications. \arx{1911.06555},
+Sections V--VI and Proposition VIII.1.
+\bibitem{MFV} N.~C. Menicucci, S.~T. Flammia and P. van Loock.
+Graphical calculus for Gaussian pure states. \arx{1007.0725}.
+\bibitem{Par} K.~R. Parthasarathy.
+The symmetry group of Gaussian states in $L^2(\mathbb R^n)$.
+\arx{1101.5041}, Theorems 4, 6 and 7.
+\bibitem{Weed} C. Weedbrook et al. Gaussian quantum information.
+\arx{1110.3234}, Section II.
+\bibitem{Yoo} H. Yoo, B. Yang, H. Yoo and S. Hong.
+Optimal Gaussian networks for private distributed quantum sensing.
+\arx{2608.27136}, equations (3)--(8).
+\bibitem{Cafaro} C. Cafaro, D. Markham and P. van Loock.
+Scheme for constructing graphs associated with stabilizer quantum codes.
+\arx{1407.2777}, p.~16.
+\bibitem{CG} G. Ciliberto and F. Grosshans. Graphical rigidity of continuous
+variable graph states under Gaussian local transformations. \arx{2610.31933}, Section IV.1.
+\bibitem{CP} G. Cariolaro and G. Pierobon.
+Fock expansion of multimode pure Gaussian states.
+\emph{J. Math. Phys.} \textbf{56}, 122109 (2015).
+\href{https://doi.org/10.1063/1.4937550}{doi:10.1063/1.4937550}.
+\bibitem{KW} B.~S. Kay and R.~M. Wald. Theorems on the uniqueness and thermal
+properties of stationary, nonsingular, quasifree states on spacetimes with
+a bifurcate Killing horizon. \emph{Phys. Rep.} \textbf{207}, 49--136 (1991).
+See also Y. Sanchez Sanchez and E. Schrohe, \arx{2207.01429}, Theorem 4.1.
+\bibitem{ZZ} X. Zhao and Q. Zhuang. Efficient learning of bosonic unitaries
+beyond the Gaussian class. \arx{2607.27534}, Theorem 5 and Supplemental Note II.4.
+\bibitem{Kraus} B. Kraus. Local unitary equivalence of multipartite pure states.
+\arx{0909.5152}, p.~2.
+\end{thebibliography}
+\endgroup
+\end{document}
