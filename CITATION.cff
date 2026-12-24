@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite it using the preferred citation below."
+title: "Local-unitary rigidity of Gaussian states: One oscillator per party"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: "2026-12-24"
+url: "https://github.com/alirezmota-zo/gaussian-local-unitary-rigidity"
+repository-code: "https://github.com/alirezmota-zo/gaussian-local-unitary-rigidity"
+license: CC-BY-4.0
+keywords:
+  - Gaussian states
+  - local unitary equivalence
+  - canonical purification
+  - quantum information
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "Local-unitary rigidity of Gaussian states: One oscillator per party"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  date-released: "2026-12-24"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/gaussian-local-unitary-rigidity"
+  notes: "Unrefereed preprint."

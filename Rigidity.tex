@@ -7,7 +7,7 @@
 \usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
 \definecolor{linkblue}{RGB}{20,92,146}
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
-pdftitle={Local-unitary rigidity of pure Gaussian states: One oscillator per party},
+pdftitle={Local-unitary rigidity of Gaussian states: One oscillator per party},
 pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian state, canonical transformation, entanglement, local unitaries}}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
@@ -29,10 +29,10 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian state, canonical transforma
 \newcommand{\ad}{^{\dagger}}
 \newcommand{\barp}{\overline}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\title{Local-unitary rigidity of pure Gaussian states\\[4pt]
+\title{Local-unitary rigidity of Gaussian states\\[4pt]
 \large One oscillator per party}
 \author{Ali Reza Motavalli\thanks{Independent researcher. See the statement on contributions and verification.}}
-\date{23 December 2026\\[3pt]\small Preprint v1.0.0}
+\date{24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -46,7 +46,10 @@ In thermal coordinates each occupied mode initially admits an arbitrary function
 of photon number as a phase. Two four-photon identities make the second-level
 phases compatible. A family of nonvanishing higher coefficients then determines
 all phases away from the small factors. We give a number-basis proof, including
-both directions of the passage between Weyl and ladder descriptions.
+both directions of the passage between Weyl and ladder descriptions. Canonical
+purification then extends the result to arbitrary mixed Gaussian density
+operators: only singleton factors and pure two-site product factors obstruct
+operator rigidity.
 \end{abstract}
 
 \section{A question about the allowed operations}
@@ -93,15 +96,19 @@ Theorem~6 of Parthasarathy \cite{Par} gives Gaussian transformations followed
 or preceded, according to convention, by number phases for a thermal input
 under specified irrational independence conditions. His Theorem~7 and
 \cite[Theorem 6.5]{BJS} concern preservation of the Gaussian family.
-Our problem starts after the single-site spectral reduction. The phases at
+Recent complementary work detects states outside the Gaussian local-unitary
+class via multi-entropy identities \cite{CIN}, and establishes rigidity of
+mixed Gaussian convex separability through square-root ranges \cite{Yang}.
+Neither result identifies arbitrary local-unitary equivalence between Gaussian
+states. Our problem starts after the single-site spectral reduction. The phases at
 different sites must act consistently on a single entangled vector.
 The Gaussian Fock expansions in \cite{JP} include double excitations on the
 same mode, which are central to this consistency problem. The passive
 symmetries of \cite{GM} and the phase constraints of \cite{Yoo} concern the
 action of linear optical transformations. Here we must first show why an
-arbitrary function of number reduces to such an action. Our theorem makes
-no assertion about several modes held by one party, mixed states, local
+arbitrary function of number reduces to such an action. The pure-vector theorem makes no assertion about several modes held by one party, local
 operations assisted by communication, or sufficiency of bipartition spectra.
+Section~\ref{sec:mixed} extends it to mixed states.
 
 \paragraph{Which Gaussian class?}
 We take Gaussianity of a state to mean Gaussianity of its Weyl characteristic
@@ -654,6 +661,165 @@ The first term in the exponent is purely imaginary and real linear. The covarian
 $q(z,w)=\operatorname{Re}\sum_r (Cz)_r\overline{(Cw)_r}$.
 This completes the equivalences used in Theorem~\ref{th:main}.
 
+\section{Mixed states by canonical purification}\label{sec:mixed}
+The pure-state theorem also determines arbitrary local unitary equivalence of
+mixed Gaussian states. The distinction between equivalence of states and rigidity
+of the implementing operators remains important: even a positive-temperature
+product oscillator admits nonlinear number phases.
+
+\begin{samepage}\begin{theorem}\label{th:mixed}
+Let $\rho,\sigma$ be Gaussian density operators on finitely many labelled
+oscillators, one at each site. Assume that a product of arbitrary one-site
+unitaries takes $\rho$ to $\sigma$ by conjugation.
+\begin{enumerate}
+\item A product of Gaussian one-site unitaries realizes the same transformation.
+\item Every implementation has a Gaussian operator at a fixed site $i$ if and
+only if neither of the following holds: $\rho$ has a one-site product factor
+at $i$; or $\rho$ has a pure two-site product factor containing $i$.
+\end{enumerate}
+Both statements include nonfaithful density operators.
+\end{theorem}\end{samepage}
+
+\paragraph{Canonical purification.}
+Fix the product number basis $(e_m)$ and its copied basis $(e'_m)$. Let $C$
+be coefficient conjugation from the original Hilbert space to the copy.
+For any Hilbert--Schmidt operator $A$ define
+\[
+ \operatorname{vec}(A)=\sum_{m,n}\ip{e_m}{Ae_n}\,e_m\otimes e'_n.
+\]
+The series converges unconditionally in Hilbert norm and its squared norm is
+$\|A\|_2^2$. For bounded $X,Y$, rank-one operators give
+$\operatorname{vec}(XAY^\dagger)=(X\otimes CYC^{-1})\operatorname{vec}(A)$.
+The identity extends by finite-rank density and the Hilbert--Schmidt ideal
+norm bound. The reduced density on the original half is $AA^\dagger$:
+its matrix entry at $f,g$ is
+$\sum_n\ip{f}{Ae_n}\ip{Ae_n}{g}=\ip{f}{AA^\dagger g}$, an absolutely convergent
+sum by Cauchy--Schwarz. Thus
+\begin{equation}\label{eq:canonical}
+ \Psi_\rho=\operatorname{vec}(\sqrt\rho)
+\end{equation}
+is a unit purification of $\rho$. The positive square root exists even
+when $\rho$ has a kernel. If $U\rho U^\dagger=\sigma$, uniqueness of the
+positive square root gives
+\begin{equation}\label{eq:liftmixed}
+ \Psi_\sigma=(U\otimes \overline U)\Psi_\rho,
+ \qquad \overline U=CUC^{-1}.
+\end{equation}
+In the product basis, if $U=\bigotimes_i U_i$, then
+$\overline U=\bigotimes_i \overline U_i$. There are exactly twice as many
+individually labelled oscillators as before; no parties are grouped.
+
+\paragraph{The purification is pure Gaussian.}
+Here Gaussian density means that its characteristic
+$\chi_\rho(z)=\operatorname{Tr}(\rho W(z))$ has the form
+$\exp(i\ell(z)-q(z,z)/2)$, for a real linear form $\ell$ and a real
+positive semidefinite quadratic form $q$. An affine Gaussian unitary on
+finitely many modes acts by $GW(z)G^\dagger=e^{i\ell_G(z)}W(Sz)$, where
+$S$ is real symplectic and $\ell_G$ real linear.
+
+By the usual finite-mode Williamson thermal decomposition of a Gaussian
+state \cite[Sec.~II.C]{Weed}, there is an affine Gaussian unitary $G$ with
+\[
+ \rho=G\bigotimes_i\tau(r_i)G^\dagger,\qquad
+ \tau(r)=(1-r)\sum_{n\ge0}r^n\ket n\!\langle n|,\quad 0\le r<1.
+\]
+The presentation allows $r_i=0$. The thermal canonical purification is
+\[
+ \theta(r)=\sqrt{1-r}\sum_{n\ge0}r^{n/2}\ket{n,n}.
+\]
+It obeys the two canonical annihilation equations
+$(c a_1-s a_2^\dagger)\theta=(c a_2-s a_1^\dagger)\theta=0$ with
+$c=(1-r)^{-1/2}$ and $s=\sqrt r\,(1-r)^{-1/2}$. The associated ladder vectors
+exist by convergence of $\sum_n(n+1)r^n$ and $c^2-s^2=1$ is the canonical
+identity. Hence it is pure Gaussian by Section~\ref{sec:weyl}, also at $r=0$.
+Products preserve the Weyl Gaussian form by multiplication of characteristics.
+Coefficient conjugation takes $W(z)$ to $W(\bar z)$ (check on the total
+coherent vectors), and its action on real phase space is anti-symplectic.
+Consequently $\overline G$ is Gaussian: if the original symplectic map is
+$S$ and real linear phase is $\ell$, the conjugated ones are $KSK$ and
+$-\ell\circ K$, where $K$ is phase-space conjugation. The two anti-symplectic
+factors in $KSK$ cancel. Applying \eqref{eq:liftmixed} to the thermal
+normal form proves that
+\[
+ \Psi_\rho=(G\otimes\overline G)\bigotimes_i\theta(r_i)
+\]
+is pure Gaussian: the product thermal characteristic is Gaussian, and
+for any Gaussian unitary $J$ with $JW(z)J^\dagger=e^{i\ell_J(z)}W(S_Jz)$,
+$\chi_{Jx}(z)=e^{i\ell_{J^\dagger}(z)}\chi_x(S_J^{-1}z)$.
+For $J=G\otimes\overline G$ the symplectic maps and linear phases on
+the two halves act independently. Here $G$ need not be local: it is used only to establish
+Gaussianity of the input. Canonical Gaussian purification is classical
+\cite{DF,BC}; our use of it is to lift arbitrary local unitary equivalence,
+not to optimize the choice of a purification.
+
+\begin{proof}[Proof of Theorem~\ref{th:mixed}]
+The product implementation in \eqref{eq:liftmixed} is a pure-state
+implementation on individually labelled oscillators, so Theorem~\ref{th:main}(1)
+gives a product Gaussian implementation $V\otimes W$, where $V$ and $W$
+are each products on their own halves. There is no need to arrange
+$W=\overline V$. Tracing out the copied half yields $V\rho V^\dagger=\sigma$:
+indeed with $Y=C^{-1}WC$, vectorization gives
+$\operatorname{vec}(V\sqrt\rho Y^\dagger)$ and its original marginal is
+$V\sqrt\rho Y^\dagger Y\sqrt\rho V^\dagger=V\rho V^\dagger$. This proves part 1.
+
+For necessity of Gaussianity at physical site $i$, suppose that neither
+exception occurs. If the canonical purification had a split set $E$
+of at most two labels containing $i$, there would be two possibilities.
+The partial trace of a product across $E$ factorizes across the
+surviving original labels of $E$ and its complement: the summed
+copied indices in the two factors are independent.
+If $E$ contains only one original label, this gives a
+one-site product factor at $i$. If $E$ contains two original labels, it has
+no copied labels, so tracing out the copies preserves a pure two-site
+factor. Both contradict the hypothesis. The rank-one cut criterion in
+Theorem~\ref{th:main} is equivalent to Hilbert-space product factorization:
+choose a nonzero entry in the flattening and use the vanishing minors to
+express the matrix as the outer product of its row and column divided by
+that entry; both vectors are square summable. Thus part 2 of the pure-state
+theorem applies to the \emph{given} family $U_i,\overline U_i$ and forces
+Gaussianity at $i$.
+
+Conversely, choose a Gaussian realization from part 1. On a one-site
+product factor, which is Gaussian by restriction of the characteristic
+function, use its Gaussian thermal frame and the diagonal unitary
+with phases $(1,1,-1,1,\ldots)$. This commutes with the thermal density
+for every $r\in[0,1)$, including the vacuum. It is not Gaussian by the
+geometric phase criterion in Section~\ref{sec:rigidity}. If a pure two-site
+factor splits off, it is itself Gaussian by restriction of the
+characteristic function. The pure-state small-factor obstruction of
+Section~\ref{sec:rigidity} supplies non-Gaussian local stabilizers at the
+chosen site, including the case where the pair itself factorizes. In
+both cases undoing the Gaussian frames and composing with the Gaussian
+realization yields a non-Gaussian implementation at $i$. Gaussian
+unitaries form a group, so this composition cannot become Gaussian at the
+chosen site. This proves the converse. The exceptional factor may be the whole system when there are one or two sites, respectively.
+\end{proof}
+
+\paragraph{Consequences.}
+For a Gaussian covariance matrix, finest product factors are precisely the
+components of its graph of nonzero centered off-diagonal $2\times2$
+blocks. The Gaussian characteristic function factorizes exactly when
+these cross blocks vanish. Thus all local implementations on any connected
+component of size at least three, or on a mixed connected component of size
+two, consist of Gaussian operators. The only exceptional components are
+singletons and pure dimers. This includes correlated separable mixed states:
+entanglement is not required for this form of rigidity. For faithful
+states only singleton components can be exceptional. For example, mixing a nonvacuum thermal mode with a vacuum on a balanced
+beam splitter gives a nonfaithful, mixed, correlated separable two-mode
+density. Its separability follows from the thermal state's Gaussian
+mixture of coherent states: each coherent input produces product coherent
+outputs. Its cross covariance is nonzero, proportional to the nonzero
+excess thermal variance, and it is mixed and has a kernel because the
+beam splitter is unitary. Neither exception applies at either site.
+Thus arbitrary local unitary implementations of equivalences from this
+density are Gaussian even though the state is separable and nonfaithful.
+Finally the Giedke--Kraus pure-state standard form becomes a complete
+invariant for unrestricted pure local-unitary equivalence. For mixed
+states our result reduces unrestricted equivalence to Gaussian-local
+equivalence without requiring a particular mixed-state normal-form
+algorithm. We make no claim here about grouped multi-oscillator
+parties, approximate implementation, nonunitary maps or infinite mode systems.
+
 \section*{Proof scope and attribution}
 In \texttt{Conventional.lean}, the \texttt{Photon} namespace contains
 \texttt{weyl\_local\_equivalence} for part 1.
@@ -662,9 +828,40 @@ The site and simultaneous criteria are \texttt{weyl\_site} and
 The operator equivalence is \texttt{localGaussian\_iff}.
 The construction starts from number bases of complex Hilbert spaces.
 It treats vectors, Weyl expectations and linear unitaries directly.
-It uses slice Gram arrays for the thermal calculation. General trace-class
-density operators, alternative position representations and grouped
-parties are outside the formal statements.
+It uses slice Gram arrays for the thermal calculation. The mixed theorem is formalized on actual bounded operators in the same
+number-basis Fock representation. A positive operator is required to have
+diagonal trace one, and its actual Weyl characteristic is the convergent diagonal trace
+$\operatorname{Tr}(W(z)\rho)=\operatorname{Tr}(\rho W(z))$. In
+\texttt{UnifiedActualGaussian.lean}, the theorem
+\texttt{actual\_gaussian\_density\_iff\_thermal} proves that this Gaussian
+characteristic condition is equivalent to the classical global affine
+Weyl thermal normal form; the Williamson covariance reduction, nonnegative
+thermal parameters $r_i\in[0,1)$, global Weyl implementer, and equality of actual
+density operators are verified, not assumed. The unrestricted
+local-unitary equivalence and exact site-rigidity biconditionals are
+\texttt{actual\_gaussian\_mixed\_equivalence} and
+\texttt{actual\_gaussian\_mixed\_site\_iff}. The exceptional factor
+predicates are equivalent to explicit principal matrix kernel
+factorizations (\texttt{ExactDensityFactorKernels.lean}).
+The construction verifies the positive square root, Hilbert--Schmidt
+vectorization, exact thermal purification Gaussianity, unitary covariance,
+conjugation of Weyl action, and physical marginal. The canonical
+purification's pure Gaussianity and both exceptional-factor converses
+are derived without a normalized support premise. An independently
+replayed route in the same model verifies the positive finite trace
+criterion via the attained minimum over absolutely norm-convergent
+rank-one nuclear decompositions, as well as actual Weyl-characteristic
+injectivity on positive finite-trace operators. Nuclear series are the
+trace-class characterization used here; there is no separate Mathlib
+Schatten-ideal API. These are the infinite-dimensional Hilbert
+number-basis statements, not finite truncations.
+The archive records all exact sources, including reused independently
+audited Williamson/GNS modules, their name-disambiguated replay with
+the new operator proofs, and native Lean 4.34.1 kernel receipts against
+the pinned Mathlib revision.
+Alternative
+position representations and grouped parties are outside the formal
+statements.
 
 
 Ali Reza Motavalli initiated the research programme, specified the objectives
@@ -678,6 +875,14 @@ The literature search cannot establish historical priority.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{CIN} H.~A. Camargo, N. Iizuka and M. Nishida. Collapse of genuine
+multi-entropy in Gaussian states. \arx{2612.15680}.
+\bibitem{Yang} Y. Yang et al. Full inseparability and genuine multipartite
+entanglement coincide for finite-mode Gaussian states. \arx{2609.10984}.
+\bibitem{BC} P. Bueno and H. Casini. Reflected entropy for free scalars.
+\emph{JHEP} \textbf{11} (2020), 148. \arx{2008.11373}.
+\bibitem{DF} S. Dutta and T. Faulkner. A canonical purification for the entanglement wedge cross-section. \arx{1905.00577}.
 \bibitem{BJS} B.~V.~R. Bhat, T.~C. John and R. Srinivasan.
 Infinite mode quantum Gaussian states. \arx{1804.05049}, Theorem 6.5.
 \bibitem{BR} A. Botero and B. Reznik. Mode-wise entanglement of Gaussian states.
