@@ -34,3 +34,7 @@ Licensed under [CC BY 4.0](LICENSE.md). Third-party dependencies retain their ow
 The two-site existence statement of the mixed-state theorem also follows from the standard-form invariants of [Adesso, Serafini and Illuminati, equations (4)–(5)](https://arxiv.org/pdf/quant-ph/0310150#page=1). The added comparison spells out the trace-moment reduction. The general theorem treats finitely many labelled sites with one oscillator each and separately characterizes the sites where every implementing unitary is Gaussian.
 
 The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
